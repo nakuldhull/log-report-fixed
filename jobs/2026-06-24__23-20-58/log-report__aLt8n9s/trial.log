@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__log-report: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\ASUS\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\ASUS\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 721, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\ASUS\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 706, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\ASUS\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 56, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "C:\Users\ASUS\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 419, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__alt8n9s --project-directory C:\Users\ASUS\Downloads\fix-task-broken\log-report\environment -f C:\Users\ASUS\AppData\Local\Temp\tmph_af_x1v\log-report__aLt8n9s-docker-compose-resources.json -f C:\Users\ASUS\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\ASUS\AppData\Local\Temp\tmp408xcz0h\docker-compose-mounts.json -f C:\Users\ASUS\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-no-network.yaml cp main:/app/report.json jobs\2026-06-24__23-20-58\log-report__aLt8n9s\artifacts\app\report.json. Return code: 1. Stdout:  log-report__alt8n9s-main-1 copy log-report__alt8n9s-main-1:/app/report.json to jobs\2026-06-24__23-20-58\log-report__aLt8n9s\artifacts\app\report.json Copying
+Error response from daemon: Could not find the file /app/report.json in container d4055c9f67134effa767887bef57f4aa8df8190ee1e30b0b0a346f46c8d05c1e
+. Stderr: None. 
